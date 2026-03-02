@@ -6,4 +6,9 @@
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\Veterinaria.BLL\Veterinaria.BLL.csproj" />
+    <ProjectReference Include="..\Veterinaria.Models\Veterinaria.Models.csproj" />
+  </ItemGroup>
+
 </Project>

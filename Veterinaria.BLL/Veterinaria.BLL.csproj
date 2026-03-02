@@ -6,4 +6,9 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\Veterinaria.DAL\Veterinaria.DAL.csproj" />
+    <ProjectReference Include="..\Veterinaria.Models\Veterinaria.Models.csproj" />
+  </ItemGroup>
+
 </Project>
