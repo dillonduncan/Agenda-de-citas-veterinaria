@@ -1,0 +1,55 @@
+﻿@using Veterinaria.AppWeb.Models
+@model ViewModelCita
+
+<div class="modal fade" id="editModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header bg-primary text-white">
+                <h5 class="modal-title">Editar Cita #@Model.Cita.IdCita</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form asp-action="Edit" method="post">
+                <div class="modal-body">
+                    <input type="hidden" asp-for="Cita.IdCita" />
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Paciente</label>
+                            <select asp-for="Cita.IdMascota" class="form-select" asp-items="Model.Mascotas"></select>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Fecha y Hora</label>
+                            <input asp-for="Cita.FechaCita" type="datetime-local"
+                                   value="@Model.Cita.FechaCita?.ToString("yyyy-MM-ddTHH:mm")" class="form-control" />
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label">Veterinario</label>
+                            <select asp-for="Cita.IdVeterinario" class="form-select" asp-items="Model.Veterinarios"></select>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label">Servicio</label>
+                            <select asp-for="Cita.IdServicio" class="form-select" asp-items="Model.Servicios"></select>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label">Estado</label>
+                            <select asp-for="Cita.IdEstadoCita" class="form-select" asp-items="Model.Estados"></select>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Motivo</label>
+                        <textarea asp-for="Cita.MotivoConsultaCita" class="form-control" rows="2"></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                    <button type="submit" class="btn btn-primary">Actualizar Cita</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+

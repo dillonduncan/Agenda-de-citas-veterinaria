@@ -16,9 +16,9 @@ namespace Veterinaria.BLL.Service.ClasesService
         {
             _citarep = citarep;
         }
-        public Task<bool> Delete(string id)
+        public Task<bool> Delete(int id)
         {
-            return _citarep.Delete(id.ToString());
+            return _citarep.Delete(id);
         }
 
 
@@ -71,7 +71,7 @@ namespace Veterinaria.BLL.Service.ClasesService
             catch { return null; }
         }
 
-        public async Task<Cita> GetID(string id)
+        public async Task<Cita> GetID(int id)
         {
             return await _citarep.GetID(id);
         }

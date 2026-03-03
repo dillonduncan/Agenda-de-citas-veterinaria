@@ -16,11 +16,11 @@ namespace Veterinaria.DAL.Repositories
         {
             _context = context;
         }
-        public async Task<bool> Delete(string id)
+        public async Task<bool> Delete(int id)
         {
             try
             {
-                Cita cita_id = _context.Cita.First(cid => cid.IdCita.ToString() == id);
+                Cita cita_id = _context.Cita.First(cid => cid.IdCita == id);
                 _context.Remove(cita_id);
                 await _context.SaveChangesAsync();
                 return true;
@@ -38,7 +38,7 @@ namespace Veterinaria.DAL.Repositories
             catch { return null; }
         }
 
-        public async Task<Cita> GetID(string id)
+        public async Task<Cita> GetID(int id)
         {
             try
             {

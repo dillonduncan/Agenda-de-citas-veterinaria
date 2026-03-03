@@ -11,8 +11,8 @@ namespace Veterinaria.BLL.Service.InterfacesService
     {
         Task<bool> Insert(Cliente model);
         Task<bool> Update(Cliente model);
-        Task<bool> Delete(string id);
-        Task<Cliente> GetID(string id);
+        Task<bool> Delete(int id);
+        Task<Cliente> GetID(int id);
         Task<IQueryable<Cliente>> GetAll();
     }
 }

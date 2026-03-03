@@ -16,7 +16,7 @@ namespace Veterinaria.BLL.Service.ClasesService
         {
             _mascotarep = mascotarep;
         }
-        public Task<bool> Delete(string id)
+        public Task<bool> Delete(int id)
         {
             return _mascotarep.Delete(id);
         }
@@ -37,7 +37,7 @@ namespace Veterinaria.BLL.Service.ClasesService
             catch { return null; }
         }
 
-        public Task<Mascota> GetID(string id)
+        public Task<Mascota> GetID(int id)
         {
             return _mascotarep.GetID(id);
         }

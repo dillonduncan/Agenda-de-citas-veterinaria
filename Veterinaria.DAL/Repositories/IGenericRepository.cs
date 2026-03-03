@@ -10,8 +10,8 @@ namespace Veterinaria.DAL.Repositories
     {
         Task<bool> Insert(TEntityModel model);
         Task<bool> Update(TEntityModel model);
-        Task<bool> Delete(string id);
-        Task<TEntityModel> GetID(string id);
+        Task<bool> Delete(int id);
+        Task<TEntityModel> GetID(int id);
         Task<IQueryable<TEntityModel>> GetAll();
     }
 }
